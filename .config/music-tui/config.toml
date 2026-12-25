@@ -1,0 +1,125 @@
+# music-tui main configuration.
+# Missing fields are rewritten with defaults when the app loads this file.
+
+# Connection settings for the MPD daemon.
+[mpd]
+# MPD host. A path starting with / or ~ connects over a unix socket. First-run MPD setup uses ~/.config/mpd/socket so local file:// songs need no music directory.
+host = "/home/dev/.config/mpd/socket"
+# MPD TCP port.
+port = 6600
+# Where files outside the music directory are linked (copied on Windows) so MPD can play them over TCP. Empty uses <music_dir>/.music-tui-links.
+link_dir = ""
+
+# Interactive behavior settings.
+[behavior]
+# Status poll interval (ms) while paused or stopped; MPD also pushes every change as it happens.
+tick_ms = 1000
+# Status poll interval (ms) while playing: drives the progress band and synced lyrics.
+playing_tick_ms = 200
+# Duplicate handling: adding a song that is already queued is skipped, and the queue view hides extra copies of the same song (the first copy and the playing copy stay visible). The existing queue is never modified.
+queue_dedup = true
+
+# Cover art rendering settings.
+[render]
+# Cover render memory budget in bytes; 0 means unlimited.
+raw_memory_cache_max_bytes = 67108864
+# SQLite cache payload budget in bytes; 0 means unlimited.
+disk_cache_max_bytes = 536870912
+# Command used to render cover art when no graphics protocol is available.
+chafa_bin = "chafa"
+# Detect terminal graphics capability automatically.
+auto_detect = true
+# Extra arguments passed to Chafa.
+chafa_args = []
+# Threads requested per Chafa render job.
+chafa_threads = 0
+# Allow Sixel images inside Zellij.
+zellij_sixel = false
+
+# Spectrum visualizer settings.
+[visualizer]
+# MPD fifo output path feeding the visualizer.
+fifo_path = "/tmp/mpd.fifo"
+# Sample rate of the fifo audio_output format.
+sample_rate = 44100
+# Channel count of the fifo audio_output format.
+channels = 2
+# Maximum band count; the analysis follows the pane width (one band per column) up to this cap. Wider panes use equal-width, centered bars.
+bars = 256
+# Spectrum analysis updates per second.
+fps = 30
+# FFT window size in samples (256-8192, rounded up to a power of two).
+window = 2048
+
+# Lyrics loading settings.
+[lyrics]
+# Extra directories searched for `<song>.lrc` and `<artist> - <title>.lrc` files.
+extra_dirs = []
+# Follow playback when synced lyrics are available.
+follow = true
+
+# Playlist file handling (`:save`, `open` on .m3u/.pls/.txt files).
+[playlist]
+# Directory for `:save` exports; empty uses the playlists folder in the state directory (~/.local/state/music-tui/playlists on Linux). Bare `:save` names resolve here.
+save_dir = ""
+
+# Local library pane: music-tui scans these folders into its own database (they may differ from MPD's music directory).
+[library]
+# Folders to index; empty disables the library.
+paths = []
+# Scan subfolders too. Folders containing a .nomedia file are skipped.
+recursive = true
+
+# Library table columns in order: field is title, artist, album, genre, filename or duration; width is a relative weight.
+[[library.columns]]
+field = "title"
+width = 4
+
+[[library.columns]]
+field = "artist"
+width = 3
+
+[[library.columns]]
+field = "album"
+width = 3
+
+[[library.columns]]
+field = "duration"
+width = 1
+
+# Tab layout. Each tab is a layout tree like H(2:1, queue, V(2:1, cover:hovered, metadata:hovered)) with a main pane that receives its keys. cover/lyrics/metadata panes take an optional :playing, :hovered or :library-hovered source suffix.
+[layout]
+# Secondary detail view (i) layout over the cover and metadata panes, e.g. H(2:1, cover, metadata).
+detail = "H(2:1, cover, metadata)"
+
+# Tabs shown in the tab bar, in order.
+[[layout.tabs]]
+name = "playlist"
+layout = "H(2:1, queue, V(3:2, cover, V(2:1, lyrics, V(1:1, metadata, visualizer))))"
+main = "queue"
+
+
+[[layout.tabs]]
+name = "library"
+layout = "H(2:1, library, V(2:1, cover:library-hovered, metadata:library-hovered))"
+main = "library"
+
+[[layout.tabs]]
+name = "playing"
+layout = "H(1:2, cover, lyrics)"
+main = "cover"
+
+[[layout.tabs]]
+name = "metadata"
+layout = "metadata"
+main = "metadata"
+
+[[layout.tabs]]
+name = "lyrics"
+layout = "lyrics"
+main = "lyrics"
+
+[[layout.tabs]]
+name = "visualizer"
+layout = "visualizer"
+main = "visualizer"

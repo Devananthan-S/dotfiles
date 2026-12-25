@@ -1,0 +1,32 @@
+# Backups & temp files
+*.bak
+*.backup
+*.swp
+*.swo
+*~
+*.tmp
+*.log
+*.lock
+
+# Compiled / cache
+__pycache__/
+*.pyc
+.python_cache/
+
+# Machine-local state & history
+fish_variables
+userstate.cbor
+recents.json
+socket
+*.pid
+
+# Secrets (never commit!)
+.env
+.env.*
+*.pem
+*.key
+*_rsa
+*_ed25519
+hosts.yml
+.git-credentials
+.netrc

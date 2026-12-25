@@ -1,0 +1,14 @@
+backend=awww
+mode=fill
+wallust=true
+wallust_hook=
+daemon_interval=300
+cache_quality=monitor
+mpvpaper_profile=performance
+mpvpaper_hwdec=false
+last=/home/dev/Pictures/Wallpapers/kungfupanda.jpg
+engine_output=
+engine_assets=
+engine_fps=30
+engine_audio=false
+folder=/home/dev/Pictures/Wallpapers

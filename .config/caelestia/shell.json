@@ -1,0 +1,14 @@
+{
+    "appearance": {
+        "transparency": {
+            "enabled": false
+        }
+    },
+    "dashboard": {
+        "dragThreshold": 50,
+        "performance": {
+            "showStorage": false
+        },
+        "showWeather": false
+    }
+}

@@ -1,0 +1,92 @@
+# music-tui theme — every color the interface uses, grouped per view.
+# Values are color names ("cyan", "bright black", "default") or
+# "#rrggbb" hex strings. Edit freely; defaults are restored for any
+# key you remove.
+
+# Shared colors: default text, background (painted only with
+# render_background = true), pane borders, dimmed text, and the accent
+# for focused titles and prompts (accent_alt is currently unused).
+[base]
+foreground = "default"
+background = "default"
+border = "bright black"
+muted = "bright black"
+accent = "cyan"
+accent_alt = "magenta"
+render_background = false
+
+
+# Tab bar: the active tab title and the inactive ones.
+[tab_bar]
+active = "cyan"
+inactive = "bright black"
+
+
+# Queue pane: the playing/paused row markers and the filter
+# keyword highlight color.
+[queue]
+playing = "green"
+paused = "yellow"
+selection = "cyan"
+highlight = "yellow"
+
+
+# Library pane: playing/paused markers, filter keyword highlight,
+# the selected-row bar, and the per-field text colors
+# (title/album/filename use field_primary, artist/genre/lyrics use
+# field_secondary).
+[library]
+playing = "green"
+paused = "yellow"
+highlight = "yellow"
+selection_foreground = "black"
+selection_background = "cyan"
+field_primary = "default"
+field_secondary = "magenta"
+
+
+# Footer status line: the play-state icon (stopped also colors the
+# offline notice) and transient messages.
+[footer]
+playing = "green"
+paused = "yellow"
+stopped = "bright black"
+message = "magenta"
+
+
+# Bottom progress band: the played portion and the remainder.
+[progress]
+bar = "cyan"
+background = "bright black"
+
+
+# Lyrics pane: the active line / sung characters and the manual
+# navigation cursor marker.
+[lyrics]
+active = "cyan"
+cursor = "cyan"
+
+
+# Metadata pane: the field label column.
+[metadata]
+label = "cyan"
+
+
+# Visualizer bands by frequency range: low / mid / high.
+[visualizer]
+low = "green"
+mid = "yellow"
+high = "red"
+
+
+# Which-key hint bar (pending key sequences). `background` = "reset"
+# uses the overlay background; `separator` is the text between key and
+# description; `columns` wraps hints when the bar gets crowded.
+[which_key]
+background = "reset"
+foreground = "white"
+key = "light_cyan"
+description = "light_magenta"
+separator = " -> "
+separator_color = "dark_gray"
+columns = 3

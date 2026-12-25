@@ -1,0 +1,59 @@
+@import "colors/gruvbox-material.css";
+
+* {
+    all: unset;
+    font-family: "JetBrainsMono Nerd Font Propo", monospace;
+
+}
+
+window#waybar {
+    background-color: rgba(0,0,0,0.8);
+    /* opacity: 0.5; */
+    color: @fg;
+    border-radius: 0 0 10px 10px;
+}
+
+#workspaces {
+    min-width: 100px;
+    font-size: 0.4rem;
+    padding: 2px 4px;
+    margin: 11px 0px;
+    border-radius: 99px;
+}
+
+#workspaces button {
+    background-color: @bg4;
+    color: transparent;
+    padding: 0px 5px;
+    border-radius: 99px;
+    margin: 0 2px;
+    min-width: 4px;
+}
+
+#workspaces button.active {
+    background-color: @red;
+    min-width: 1.4rem;
+    transition: none;
+}
+
+#clock,
+#clock#right {
+    margin: 0 15px;
+    font-weight: 700;
+    font-size: 1.12rem;
+}
+
+.modules-right {
+    margin-right: 12px;
+}
+
+.modules-left {
+    margin-left: 12px;
+}
+
+#cava {
+    margin: 0 12px;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+
+}

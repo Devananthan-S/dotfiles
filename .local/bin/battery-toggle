@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+BATTERY="/sys/devices/pci0000:00/0000:00:14.3/PNP0C09:00/VPC2004:00/conservation_mode"
+
+if [[ ! -r "$BATTERY" ]]; then
+    notify-send -u critical "Battery Manager" "Conservation mode file not found" 2>/dev/null || true
+    echo "Error: $BATTERY not found or unreadable" >&2
+    exit 1
+fi
+
+CURRENT="$(<"$BATTERY")"
+
+if [[ "$CURRENT" == "1" ]]; then
+    NEW=0
+    STATUS="OFF"
+    MESSAGE="Battery conservation disabled"
+else
+    NEW=1
+    STATUS="ON"
+    MESSAGE="Battery conservation enabled"
+fi
+
+if ! printf '%s\n' "$NEW" | sudo tee "$BATTERY" >/dev/null; then
+    notify-send -u critical "Battery Manager" "Failed to change conservation mode" 2>/dev/null || true
+    exit 1
+fi
+
+notify-send -i battery "Battery Manager" "$MESSAGE" 2>/dev/null || true
+echo "Battery Conservation: $STATUS"

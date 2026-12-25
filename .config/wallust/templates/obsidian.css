@@ -1,0 +1,45 @@
+/* Wallust generated — Obsidian */
+
+.theme-dark {
+    --accent: {{color8}};
+    --interactive-accent: {{color8}};
+    --color-accent: {{color8}};
+    --background-primary: {{background}};
+    --background-secondary: {{background}};
+}
+
+/* Subtle transparency */
+.theme-dark .workspace,
+.theme-dark .workspace-split,
+.theme-dark .workspace-leaf,
+.theme-dark .workspace-leaf-content,
+.theme-dark .view-content,
+.theme-dark .workspace-tabs,
+.theme-dark .nav-files-container {
+    background-color: color-mix(
+        in srgb,
+        {{background}} 94%,
+        transparent
+    );
+}
+
+/* Active elements */
+.theme-dark .workspace-tab-header.is-active,
+.theme-dark .nav-file-title.is-active {
+    color: {{color8}};
+}
+
+/* Selection */
+.theme-dark ::selection {
+    background: {{color8}};
+    color: {{background}};
+}
+
+/* Subtle accent border */
+.theme-dark .workspace-ribbon {
+    border-color: color-mix(
+        in srgb,
+        {{color8}} 20%,
+        transparent
+    );
+}
